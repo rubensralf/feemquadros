@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Autorização | Fé em Quadros</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <h1>Concluindo a autorização…</h1>
+  <p id="msg">Enviando a autorização para o programa no seu computador.</p>
+  <p class="subtitulo">Se nada acontecer em alguns segundos, o programa de autorização não está aberto. Rode o comando de autorização no terminal e tente de novo.</p>
+  <script>
+    // Repassa o código de autorização só para o programa no seu próprio computador.
+    // Nada é guardado ou enviado para outro lugar.
+    (function () {
+      var q = window.location.search;
+      if (!q || q.indexOf('state=') === -1) {
+        document.getElementById('msg').textContent = 'Nenhuma autorização recebida.';
+        return;
+      }
+      window.location.replace('http://127.0.0.1:53682/retorno' + q);
+    })();
+  </script>
+</body>
+</html>
